@@ -1985,7 +1985,7 @@ function renderUiText() {
     const key = node.dataset.i18nPlaceholder;
     node.placeholder = labels[key] || uiText.ko[key] || node.placeholder;
   });
-  document.querySelectorAll(".lang-button").forEach((button) => {
+  document.querySelectorAll("[data-lang]").forEach((button) => {
     button.classList.toggle("active", button.dataset.lang === state.lang);
   });
 }
@@ -2742,7 +2742,7 @@ document.querySelectorAll(".tab").forEach((tab) => {
   });
 });
 
-document.querySelectorAll(".lang-button").forEach((button) => {
+document.querySelectorAll("[data-lang]").forEach((button) => {
   button.addEventListener("click", () => {
     if (shotEditorDialog.open) closeShotEditor();
     if (inspirationDialog.open) inspirationDialog.close();

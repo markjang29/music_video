@@ -1675,3 +1675,48 @@ svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* RELAY-42: travel / daily area routing */
+[hidden] { display: none !important; }
+i[data-lucide]::before { content: "•"; font-style: normal; }
+.area-home { min-height: 100vh; display: grid; place-content: center; gap: 12px; padding: 32px; text-align: center; background: radial-gradient(circle at top, #fff7de, #f4eee4 55%, #e7ddd0); }
+.area-home h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4.8rem); }
+.area-home > p { margin: 0 auto; color: var(--muted); }
+.area-cards { display: grid; grid-template-columns: repeat(2, minmax(220px, 360px)); gap: 18px; margin-top: 28px; }
+.area-card { min-height: 190px; border: 1px solid var(--line); border-radius: 28px; padding: 28px; text-align: left; cursor: pointer; background: white; box-shadow: var(--shadow); transition: transform .2s ease, border-color .2s ease; }
+.area-card:hover, .area-card:focus-visible { transform: translateY(-4px); border-color: var(--accent); }
+.area-card strong { display: block; font-size: 2rem; margin-bottom: 12px; }
+.area-card span { color: var(--muted); line-height: 1.6; }
+.area-card.daily { background: linear-gradient(145deg, #effaf5, #fff); }
+.daily-area { max-width: 1180px; margin: 0 auto; padding: 28px; }
+.daily-header, .daily-section-head, .daily-item-head, .daily-actions, .daily-dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.daily-header { padding: 10px 0 26px; }
+.daily-header h1 { margin: 2px 0 8px; }
+.daily-header p { margin: 0; color: var(--muted); }
+.daily-header-actions { display: flex; gap: 8px; }
+.daily-notice, .daily-summary { border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; }
+.daily-notice.privacy { background: #fff1ef; color: #7d2d24; border: 1px solid #f0c4bd; }
+.daily-summary { background: var(--ink); color: white; font-weight: 700; }
+.daily-guide, .daily-section, .daily-sources { background: white; border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin: 18px 0; box-shadow: 0 10px 30px rgba(50,40,30,.06); }
+.daily-guide h2, .daily-section h2, .daily-sources h2 { margin-top: 0; }
+.daily-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.daily-guide-grid article { background: var(--soft); border-radius: 14px; padding: 16px; }
+.daily-guide-grid p { margin-bottom: 0; line-height: 1.55; color: var(--muted); }
+.daily-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.daily-item { border: 1px solid var(--line); border-radius: 15px; padding: 15px; min-width: 0; }
+.daily-item small { display: block; color: var(--muted); margin: 8px 0; overflow-wrap: anywhere; }
+.daily-item p { line-height: 1.5; overflow-wrap: anywhere; }
+.daily-status { font-size: .75rem; border-radius: 999px; padding: 4px 8px; background: #eee; }
+.daily-status.done { background: #dff4e7; color: #176236; }.daily-status.check { background: #fff0c7; color: #775400; }
+.daily-actions { justify-content: flex-end; }
+.daily-sources li { margin: 8px 0; }.daily-sources a { color: var(--accent); overflow-wrap: anywhere; }
+.daily-dialog { width: min(680px, calc(100vw - 28px)); border: 0; border-radius: 22px; padding: 0; }
+.daily-dialog::backdrop { background: rgba(20,20,20,.55); }
+.daily-dialog form { padding: 22px; max-height: 80vh; overflow: auto; }
+.daily-field { display: grid; gap: 5px; margin-bottom: 12px; }.daily-field span { font-weight: 700; font-size: .84rem; }
+.daily-field input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: inherit; }
+.daily-dialog-actions { justify-content: flex-end; position: sticky; bottom: -22px; background: white; padding: 12px 0 0; }
+@media (max-width: 720px) {
+  .area-home { padding: 20px; place-content: center stretch; }.area-cards, .daily-guide-grid, .daily-list { grid-template-columns: 1fr; }
+  .area-card { min-height: 145px; }.daily-area { padding: 16px; }.daily-header { align-items: flex-start; flex-direction: column; }.daily-section-head { align-items: flex-start; flex-direction: column; }
+}

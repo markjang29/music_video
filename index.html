@@ -4,16 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>아로하 여행 MV 촬영 콜시트</title>
-    <link rel="preconnect" href="https://unpkg.com" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
-    <header class="topbar">
+    <section class="area-home" id="areaHome">
+      <p class="eyebrow">ALOHA LIFE</p>
+      <h1>어디로 갈까요?</h1>
+      <p>여행 계획과 일상 준비를 분리해서 관리합니다.</p>
+      <div class="area-cards">
+        <button class="area-card travel" id="chooseTravel" type="button"><strong>여행</strong><span>후쿠오카 일정 · 촬영 · 기념품</span></button>
+        <button class="area-card daily" id="chooseDaily" type="button"><strong>일상</strong><span>혼인 · TOPIK · F-6 준비</span></button>
+      </div>
+    </section>
+
+    <header class="topbar travel-only" hidden>
       <div>
         <p class="eyebrow" data-i18n="topEyebrow">후쿠오카 · 벳푸 · 프로포즈링</p>
         <h1 data-i18n="appTitle">아로하 여행 MV 촬영 콜시트</h1>
       </div>
       <div class="top-actions" aria-label="촬영 도구" data-i18n-aria="topActionsAria">
+        <button class="text-button" id="travelHome" type="button">홈</button>
         <div class="language-switcher" aria-label="언어 선택" data-i18n-aria="languageAria">
           <button class="lang-button active" type="button" data-lang="ko">KO</button>
           <button class="lang-button" type="button" data-lang="en">EN</button>
@@ -31,7 +41,7 @@
       </div>
     </header>
 
-    <main class="app-shell">
+    <main class="app-shell travel-only" hidden>
       <aside class="sidebar collapsed" id="sidebar" aria-label="일정 선택" data-i18n-aria="sidebarAria">
         <div class="sidebar-head">
           <button class="icon-button sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="false"></button>
@@ -155,7 +165,31 @@
       </section>
     </main>
 
-    <dialog class="inspiration-dialog" id="inspirationDialog">
+    <section class="daily-area" id="dailyArea" hidden>
+      <header class="daily-header">
+        <div><p class="eyebrow">DAILY LIFE</p><h1 id="dailyTitle"></h1><p id="dailyLead"></p></div>
+        <div class="daily-header-actions"><div class="language-switcher"><button class="lang-button" data-daily-lang="ko" type="button">KO</button><button class="lang-button" data-daily-lang="en" type="button">EN</button><button class="lang-button" data-daily-lang="vi" type="button">VI</button></div><button class="text-button" id="dailyHome" type="button">홈</button><button class="text-button" id="dailyTravel" type="button">여행</button></div>
+      </header>
+      <div class="daily-notice privacy" id="dailyPrivacy"></div>
+      <div class="daily-summary" id="dailySummary"></div>
+      <section class="daily-guide">
+        <h2 id="dailyGuideTitle">한국 혼인신고 먼저 · 확인 중심 로드맵</h2>
+        <div class="daily-guide-grid">
+          <article><strong id="dailyG1Title">1. 한국 혼인신고</strong><p id="dailyG1Body">외국인 배우자 서류와 한국 선신고 접수 가능 절차를 관할 가족관계등록관서에 먼저 확인합니다.</p></article>
+          <article><strong id="dailyG2Title">2. Apostille · 2026-09-11</strong><p id="dailyG2Body">베트남 협약 발효 후에도 대상 문서, 번역, 발급기관과 제출처 추가 요구를 다시 확인합니다.</p></article>
+          <article><strong id="dailyG3Title">3. TOPIK</strong><p id="dailyG3Body">TOPIK은 F-6 의사소통 입증 수단 중 하나입니다. 공식 회차 일정만 등록합니다.</p></article>
+          <article><strong id="dailyG4Title">4. F-6 / D-4</strong><p id="dailyG4Body">국내 체류자격 변경 가능 여부를 단정하지 않고 Hi Korea 또는 1345에 확인합니다.</p></article>
+        </div>
+      </section>
+      <section class="daily-section"><div class="daily-section-head"><h2 id="dailyTimelineTitle"></h2><button class="text-button primary" id="dailyAddTimeline" type="button"></button></div><div class="daily-list" id="dailyTimeline"></div></section>
+      <section class="daily-section"><div class="daily-section-head"><h2 id="dailyDocumentsTitle"></h2><button class="text-button primary" id="dailyAddDocument" type="button"></button></div><div class="daily-list" id="dailyDocuments"></div></section>
+      <section class="daily-sources"><h2 id="dailySourcesTitle"></h2><ul><li><a href="https://www.hcch.net/en/news-archive/details/?varevent=1132" target="_blank" rel="noopener">HCCH · Viet Nam Apostille Convention</a></li><li><a href="https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-293-2026-nd-cp-470150.htm" target="_blank" rel="noopener">Viet Nam Decree 293/2026/NĐ-CP</a></li><li><a href="https://overseas.mofa.go.kr/vn-ko/brd/m_2195/view.do?seq=1162431" target="_blank" rel="noopener">주베트남 대한민국 대사관 · 혼인신고</a></li><li><a href="https://overseas.mofa.go.kr/vn-ko/brd/m_2198/view.do?seq=1343476" target="_blank" rel="noopener">주베트남 대한민국 대사관 · F-6</a></li><li><a href="https://register.topik.go.kr/tmpNotice.do" target="_blank" rel="noopener">TOPIK 공식 공지</a></li></ul></section>
+      <button class="text-button" id="dailyExport" type="button"></button>
+    </section>
+
+    <dialog class="daily-dialog" id="dailyDialog"><form method="dialog" id="dailyForm"><div id="dailyFormFields"></div><div class="daily-dialog-actions"><button class="text-button" id="dailyCancel" type="button">Cancel</button><button class="text-button primary" type="submit">Save</button></div></form></dialog>
+
+    <dialog class="inspiration-dialog travel-only" id="inspirationDialog">
       <div class="inspiration-shell">
         <header class="editor-header">
           <div>
@@ -228,7 +262,8 @@
       </label>
     </template>
 
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <script src="app.js?v=3"></script>
+    <script src="daily-core.js?v=1"></script>
+    <script src="app.js?v=4"></script>
+    <script src="daily.js?v=1"></script>
   </body>
 </html>
