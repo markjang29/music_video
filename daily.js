@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const KEY = "aloha-daily-marriage-v1";
+  const KEY = "aloha-daily-marriage-v2";
   const languages = {
     ko: { daily: "일상", travel: "여행", title: "혼인 · TOPIK · F-6 관리", lead: "한국–베트남 커플의 준비 기록입니다. 제출 전 관할기관의 최신 안내를 다시 확인하세요.", timeline: "전체 일정", documents: "서류 데이터베이스", addTimeline: "일정 추가", addDocument: "서류 추가", export: "JSON 백업", privacy: "여권번호·주민등록번호·외국인등록번호·문서 스캔은 입력하지 마세요. 데이터는 이 브라우저에만 저장됩니다.", sources: "공식 출처 · 기준일 2026-08-23", done: "완료", todo: "준비", check: "확인 필요", edit: "수정", remove: "삭제", cancel: "취소", save: "저장", cost: "예상 비용", empty: "등록된 항목이 없습니다.", guide:["한국 혼인신고 먼저 · 확인 중심 로드맵","1. 한국 혼인신고","외국인 배우자 서류와 한국 선신고 절차를 관할 가족관계등록관서에 확인합니다.","2. Apostille · 2026-09-11","대상 문서, 번역, 발급기관과 제출처 추가 요구를 다시 확인합니다.","3. TOPIK","TOPIK은 의사소통 입증 수단 중 하나이며 공식 일정만 등록합니다.","4. F-6 / D-4","국내 변경 가능 여부를 Hi Korea 또는 1345에 확인합니다."] },
     en: { daily: "Daily life", travel: "Travel", title: "Marriage · TOPIK · F-6 manager", lead: "A preparation log for a Korean–Vietnamese couple. Recheck current requirements with the competent authority before submission.", timeline: "Timeline", documents: "Document database", addTimeline: "Add schedule", addDocument: "Add document", export: "Export JSON", privacy: "Do not enter passport, resident-registration or alien-registration numbers, or document scans. Data stays in this browser.", sources: "Official sources · checked 2026-08-23", done: "Done", todo: "To do", check: "Verify", edit: "Edit", remove: "Delete", cancel: "Cancel", save: "Save", cost: "Estimated cost", empty: "No items yet.", guide:["Korea-first marriage plan · verification roadmap","1. Korean marriage report","Confirm foreign-spouse documents and Korea-first filing with the competent registry office.","2. Apostille · 2026-09-11","Recheck eligible documents, translation, issuing authority and receiving-office requirements.","3. TOPIK","TOPIK is one communication proof option; add official dates only.","4. F-6 / D-4","Ask Hi Korea or 1345 whether an in-country change is available."] },
@@ -27,10 +27,18 @@
     ]
   };
   const docSeeds = [
-    ["혼인성립요건 관련 서류", "외국인 배우자", "베트남", "한국 혼인신고", "check"],
-    ["TOPIK 성적 또는 대체 의사소통 입증", "외국인 배우자", "한국", "F-6", "todo"],
-    ["혼인관계증명서(상세)", "한국인 배우자", "한국", "F-6", "todo"],
-    ["소득·주거 입증", "한국인 배우자", "한국", "F-6", "todo"]
+    ["혼인신고서 + 성인 증인 2명 서명", "두 사람", "한국", "한국 선혼인신고", "todo", 0, "불필요", "불필요", "불필요", "시·구·읍·면 가족관계등록 창구 또는 전자가족관계등록시스템에서 양식을 받아 작성. 당사자와 증인 2명이 서명하고 방문자는 신분증 원본 지참."],
+    ["혼인상황확인서 (GIẤY XÁC NHẬN TÌNH TRẠNG HÔN NHÂN)", "베트남 배우자", "베트남", "한국 선혼인신고", "todo", 180, "한국어 번역 필요", "접수관서가 요구할 때", "2026-09-11 이후 Apostille 적용 여부 확인", "베트남 배우자 거주지 관할 xã/phường 인민위원회 또는 베트남 국가공공서비스포털에서 신청. 한국에서 특정 배우자와 혼인할 목적임이 드러나도록 발급 목적·상대방 정보를 정확히 기재."],
+    ["혼인상황확인서 한국어 번역문", "두 사람", "한국", "한국 선혼인신고", "todo", 0, "직접 작성 가능", "관할 등록관 확인", "원문 인증과 별개", "원문 전체를 빠짐없이 번역하고 번역자 성명·서명·연락처를 적어 원문과 함께 제출. 공증 요구 여부는 실제 접수할 가족관계등록관서에 사전 확인."],
+    ["베트남 배우자 여권 또는 외국인등록증 사본", "베트남 배우자", "한국", "한국 선혼인신고", "todo", 0, "여권 영문면은 보통 불필요", "불필요", "불필요", "유효한 원본을 지참하고 인적사항면 사본 준비. 외국인의 국적과 신원을 증명하는 서류."],
+    ["한국인 배우자 신분증", "한국인 배우자", "한국", "한국 선혼인신고", "todo", 0, "불필요", "불필요", "불필요", "주민등록증·운전면허증·여권 중 유효한 원본을 신고 창구에 지참."],
+    ["혼인관계증명서(상세)", "한국인 배우자", "한국", "F-6", "todo", 90, "불필요", "불필요", "불필요", "한국 혼인신고가 수리된 뒤 전자가족관계등록시스템 또는 주민센터에서 상세·주민번호 공개 범위를 제출처 기준으로 발급."],
+    ["통합신청서 또는 사증발급신청서", "베트남 배우자", "한국/베트남", "F-6", "todo", 0, "신청처 양식 사용", "불필요", "불필요", "국내 체류자격 변경이면 Hi Korea 통합신청서, 해외 F-6 사증이면 재외공관 사증발급신청서 사용. 현재 D-4의 국내 변경 접수 가능 여부는 1345에 먼저 확인."],
+    ["외국인 배우자 초청장·신원보증서·결혼배경진술서", "한국인 배우자", "한국", "F-6", "todo", 0, "공식 양식", "불필요", "불필요", "Hi Korea 또는 신청 재외공관의 최신 F-6 서식을 내려받아 사실대로 작성. 신청처·면제사유에 따라 제출 범위가 달라질 수 있음."],
+    ["소득 입증 묶음", "한국인 배우자", "한국", "F-6", "todo", 90, "불필요", "불필요", "불필요", "홈택스 소득금액증명, 근로소득 원천징수영수증·재직증명서·급여내역 또는 사업자 자료 준비. 2026년 2인 가구 기준은 연 25,195,752원이며 가족수·면제·재산환산 여부 확인."],
+    ["주거 입증 묶음", "한국인 배우자", "한국", "F-6", "todo", 0, "불필요", "불필요", "불필요", "자가는 등기사항증명서, 임차는 임대차계약서와 등기사항증명서 준비. 가족 명의 주택이면 가족관계와 실제 거주를 보여주는 추가 자료를 신청처 기준으로 준비."],
+    ["TOPIK 1급 이상 또는 대체 의사소통 입증", "베트남 배우자", "한국", "F-6", "todo", 0, "불필요", "불필요", "불필요", "TOPIK 공식 사이트에서 성적증명서 발급. TOPIK 외에도 지정 교육기관·세종학당 이수, 한국에서 1년 이상 계속 체류 등 인정 가능 자료가 있으므로 본인에게 유리한 자료를 준비."],
+    ["건강진단·범죄경력·결핵 관련 자료", "두 사람", "한국/베트남", "F-6 조건부", "check", 90, "베트남어 자료는 한국어 번역", "신청처 기준", "발급국 문서 기준", "국적·신청 공관·임신/자녀 등 면제사유에 따라 달라지는 조건부 서류. 주베트남 공관의 최신 F-6 체크리스트와 지정병원 목록에서 해당 여부를 확인."]
   ];
   const $ = (selector) => document.querySelector(selector);
   const makeId = () => (crypto.randomUUID ? crypto.randomUUID() : `id-${Date.now()}-${Math.random()}`).replace(/[^a-zA-Z0-9_-]/g, "");
@@ -41,7 +49,7 @@
     return DailyCore.validateState({
       version: 1,
       timelines: seeds[lang].map(([date, phase, title, status, cost, note]) => ({ id: makeId(), date, phase, title, status, cost, note })),
-      documents: docSeeds.map(([name, owner, country, use, status]) => ({ id: makeId(), name, owner, country, use, status, issue: "", validity: 90, translation: "check", notary: "check", auth: "check", note: "제출기관 최신 기준 확인" }))
+      documents: docSeeds.map(([name, owner, country, use, status, validity, translation, notary, auth, note]) => ({ id: makeId(), name, owner, country, use, status, issue: "", validity, translation, notary, auth, note }))
     });
   }
   function load() {
@@ -80,7 +88,13 @@
       const head = node("div", undefined, "daily-item-head");
       head.append(node("strong", kind === "timeline" ? item.title : item.name), node("span", statusLabel(item.status), `daily-status ${item.status}`));
       const meta = kind === "timeline" ? [item.date, item.phase, item.cost ? `₩${item.cost.toLocaleString()}` : ""].filter(Boolean).join(" · ") : [item.owner, item.country, item.use].join(" · ");
-      card.append(head, node("small", meta), node("p", kind === "timeline" ? item.note : item.note));
+      card.append(head, node("small", meta));
+      if (kind === "document") {
+        const facts = node("dl", undefined, "daily-doc-facts");
+        [["번역",item.translation],["공증",item.notary],["인증",item.auth],["최신본 기준",item.validity ? `${item.validity}일` : "별도 만료 없음"]].forEach(([label,value]) => { facts.append(node("dt",label), node("dd",value)); });
+        card.append(facts);
+      }
+      card.append(node("p", item.note));
       const actions = node("div", undefined, "daily-actions");
       const edit = node("button", t.edit, "text-button"); edit.type = "button"; edit.addEventListener("click", () => openForm(kind, item));
       const remove = node("button", t.remove, "text-button danger"); remove.type = "button"; remove.addEventListener("click", () => { if (confirm(t.remove + "?")) { const list = kind === "timeline" ? state.timelines : state.documents; list.splice(list.findIndex((x) => x.id === item.id), 1); persist(); render(); } });
