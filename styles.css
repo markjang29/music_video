@@ -1708,6 +1708,7 @@ i[data-lucide]::before { content: "•"; font-style: normal; }
 .daily-item p { line-height: 1.5; overflow-wrap: anywhere; }
 .daily-doc-facts { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; margin: 12px 0; font-size: .84rem; }
 .daily-doc-facts dt { color: var(--muted); font-weight: 700; }.daily-doc-facts dd { margin: 0; overflow-wrap: anywhere; }
+.daily-source-link { display: inline-block; margin: 8px 0 2px; font-size: .8rem; font-weight: 600; color: var(--accent, #1f6feb); overflow-wrap: anywhere; }
 .daily-status { font-size: .75rem; border-radius: 999px; padding: 4px 8px; background: #eee; }
 .daily-status.done { background: #dff4e7; color: #176236; }.daily-status.check { background: #fff0c7; color: #775400; }
 .daily-actions { justify-content: flex-end; }

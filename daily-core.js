@@ -8,8 +8,16 @@
   const VERSION = 1;
   const MAX_ITEMS = 100;
   const MAX_TEXT = 1000;
-  const timelineFields = ["id", "date", "phase", "title", "status", "cost", "note"];
-  const documentFields = ["id", "name", "owner", "country", "use", "status", "issue", "validity", "translation", "notary", "auth", "note"];
+  const STATUSES = ["todo", "check", "done"];
+  const URL_PATTERN = /^https:\/\/[^\s"'<>]+$/;
+  const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+  const ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
+  const timelineFields = ["id", "slug", "date", "phase", "title", "status", "cost", "note"];
+  const documentFields = ["id", "slug", "name", "owner", "country", "use", "status", "issue", "validity", "translation", "notary", "auth", "note", "sourceLabel", "sourceUrl", "checkedAt"];
+
+  function clone(value) {
+    return typeof structuredClone === "function" ? structuredClone(value) : JSON.parse(JSON.stringify(value));
+  }
 
   function text(value, max = MAX_TEXT) {
     if (typeof value !== "string") throw new Error("invalid text");
@@ -20,8 +28,13 @@
 
   function id(value) {
     const cleaned = text(value, 100);
-    if (!/^[a-zA-Z0-9_-]+$/.test(cleaned)) throw new Error("invalid id");
+    if (!ID_PATTERN.test(cleaned)) throw new Error("invalid id");
     return cleaned;
+  }
+
+  function optionalSlug(value) {
+    const raw = String(value || "").trim();
+    return raw ? id(raw) : "";
   }
 
   function cleanItem(item, fields, kind) {
@@ -29,15 +42,29 @@
     const out = {};
     for (const field of fields) {
       if (field === "cost" || field === "validity") {
-        const number = Number(item[field] || 0);
+        const raw = item[field];
+        const number = raw === undefined || raw === null || raw === "" ? 0 : Number(raw);
         if (!Number.isFinite(number) || number < 0 || number > 1_000_000_000) throw new Error(`invalid ${field}`);
         out[field] = number;
-      } else if (field === "date" || field === "issue") {
+      } else if (field === "date" || field === "issue" || field === "checkedAt") {
         const value = String(item[field] || "").trim();
-        if (value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`invalid ${field}`);
+        if (value && !DATE_PATTERN.test(value)) throw new Error(`invalid ${field}`);
         out[field] = value;
       } else if (field === "id") {
         out.id = id(item.id);
+      } else if (field === "slug") {
+        out.slug = optionalSlug(item.slug);
+      } else if (field === "status") {
+        if (!STATUSES.includes(item.status)) throw new Error("invalid status");
+        out.status = item.status;
+      } else if (field === "sourceUrl") {
+        const value = String(item.sourceUrl || "").trim();
+        if (value && !URL_PATTERN.test(value)) throw new Error("invalid sourceUrl");
+        out.sourceUrl = value;
+      } else if (field === "sourceLabel") {
+        const value = String(item.sourceLabel || "").trim();
+        if (value.length > MAX_TEXT) throw new Error("invalid sourceLabel");
+        out.sourceLabel = value;
       } else {
         out[field] = text(String(item[field] || ""));
       }
@@ -71,5 +98,51 @@
     return { exportedAt: exportedAt || new Date().toISOString(), data: validateState(state) };
   }
 
-  return { VERSION, MAX_ITEMS, validateState, summarize, exportPayload };
+  // RELAY-42 반려 3: 복사본을 먼저 검증하고 반영하는 원자적 추가/수정.
+  // 검증 실패 시 throw — 원본 state는 불변.
+  function applyItem(state, kind, item) {
+    const candidate = clone(state);
+    const list = kind === "timeline" ? candidate.timelines : candidate.documents;
+    const clean = cleanItem(item, kind === "timeline" ? timelineFields : documentFields, kind);
+    const index = list.findIndex((x) => x.id === clean.id);
+    if (index >= 0) list[index] = clean; else list.push(clean);
+    return validateState(candidate);
+  }
+
+  // 복사본 기반 삭제 — 원본 state 불변.
+  function removeItem(state, kind, idValue) {
+    const candidate = clone(state);
+    const list = kind === "timeline" ? candidate.timelines : candidate.documents;
+    const index = list.findIndex((x) => x.id === idValue);
+    if (index >= 0) list.splice(index, 1);
+    return validateState(candidate);
+  }
+
+  // RELAY-42 반려 5: localStorage namespace v1 -> v2 마이그레이션.
+  // v1 사용자 데이터를 그대로 보존하고, v2 seed 서류 중 없는 것만 이름/slug 기준으로 추가.
+  // v1 원본 키는 호출자가 보존한다(삭제하지 않음).
+  function migrateV1(v1State, seedState) {
+    const base = validateState(v1State);
+    const seed = validateState(seedState);
+    const extraDocs = seed.documents.filter(
+      (doc) => !base.documents.some((x) => (doc.slug && x.slug === doc.slug) || x.name === doc.name)
+    );
+    return validateState({ version: VERSION, timelines: base.timelines, documents: [...base.documents, ...extraDocs] });
+  }
+
+  // RELAY-42 반려 7: 안정 slug 기반 다국어 projection.
+  // dict[slug] 에 제공된 필드만 덮어쓴다. slug 없는 사용자 항목은 원문 유지.
+  function project(state, dict) {
+    const clean = validateState(state);
+    const apply = (item) => {
+      const t = dict && item.slug && dict[item.slug];
+      if (!t) return item;
+      const out = clone(item);
+      for (const key of Object.keys(t)) out[key] = t[key];
+      return out;
+    };
+    return validateState({ version: clean.version, timelines: clean.timelines.map(apply), documents: clean.documents.map(apply) });
+  }
+
+  return { VERSION, MAX_ITEMS, STATUSES, validateState, summarize, exportPayload, applyItem, removeItem, migrateV1, project, clone };
 });
