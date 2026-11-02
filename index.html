@@ -13,6 +13,7 @@
       <p>여행 계획과 일상 준비를 분리해서 관리합니다.</p>
       <div class="area-cards">
         <button class="area-card travel" id="chooseTravel" type="button"><strong>여행</strong><span>후쿠오카 일정 · 촬영 · 기념품</span></button>
+        <button class="area-card osaka" id="chooseOsaka" type="button"><strong>오사카</strong><span>버스 · 우메다 하비스 · 교통카드</span></button>
         <button class="area-card daily" id="chooseDaily" type="button"><strong>일상</strong><span>혼인 · TOPIK · F-6 준비</span></button>
       </div>
     </section>
@@ -187,6 +188,51 @@
       <button class="text-button" id="dailyExport" type="button"></button>
     </section>
 
+    <section class="daily-area osaka-area" id="osakaArea" hidden>
+      <header class="daily-header">
+        <div><p class="eyebrow">OSAKA</p><h1 id="osakaTitle"></h1><p id="osakaLead"></p></div>
+        <div class="daily-header-actions">
+          <div class="language-switcher" aria-label="언어 선택">
+            <button class="lang-button" data-osaka-lang="ko" type="button">KO</button>
+            <button class="lang-button" data-osaka-lang="en" type="button">EN</button>
+            <button class="lang-button" data-osaka-lang="vi" type="button">VI</button>
+          </div>
+          <button class="text-button" id="osakaHome" type="button">홈</button>
+          <button class="text-button" id="osakaTravel" type="button">여행</button>
+        </div>
+      </header>
+
+      <section class="daily-guide">
+        <h2 id="osakaBusTitle"></h2>
+        <div class="daily-guide-grid">
+          <article><strong id="osakaBusOutTitle"></strong><p id="osakaBusOutBody"></p></article>
+          <article><strong id="osakaBusBackTitle"></strong><p id="osakaBusBackBody"></p></article>
+        </div>
+        <a class="text-button primary osaka-map-link" id="osakaMapLink" href="https://maps.app.goo.gl/nZFJL44aVTwzqHmB9?g_st=ac" target="_blank" rel="noopener"></a>
+      </section>
+
+      <section class="daily-guide">
+        <h2 id="osakaHavisTitle"></h2>
+        <div class="daily-guide-grid">
+          <article><strong id="osakaMarketTitle"></strong><p id="osakaMarketBody"></p></article>
+          <article><strong id="osakaSushiTitle"></strong><p id="osakaSushiBody"></p></article>
+        </div>
+      </section>
+
+      <section class="daily-guide">
+        <h2 id="osakaCardTitle"></h2>
+        <div class="daily-guide-grid">
+          <article><strong>Suica</strong><p id="osakaSuicaBody"></p></article>
+          <article><strong>ICOCA</strong><p id="osakaIcocaBody"></p></article>
+        </div>
+      </section>
+
+      <section class="daily-guide">
+        <h2 id="osakaRulesTitle"></h2>
+        <ul class="osaka-rules" id="osakaRules"></ul>
+      </section>
+    </section>
+
     <dialog class="daily-dialog" id="dailyDialog"><form method="dialog" id="dailyForm"><div id="dailyFormFields"></div><div class="daily-dialog-actions"><button class="text-button" id="dailyCancel" type="button">Cancel</button><button class="text-button primary" type="submit">Save</button></div></form></dialog>
 
     <dialog class="inspiration-dialog travel-only" id="inspirationDialog">
@@ -266,6 +312,7 @@
     <script src="app.js?v=4"></script>
     <script src="daily-seeds.js?v=1"></script>
     <script src="daily.js?v=2"></script>
+    <script src="osaka.js?v=1"></script>
     <script src="debug-pc.js?v=1"></script>
   </body>
 </html>

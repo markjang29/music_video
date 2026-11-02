@@ -1688,6 +1688,12 @@ i[data-lucide]::before { content: "•"; font-style: normal; }
 .area-card strong { display: block; font-size: 2rem; margin-bottom: 12px; }
 .area-card span { color: var(--muted); line-height: 1.6; }
 .area-card.daily { background: linear-gradient(145deg, #effaf5, #fff); }
+.area-card.osaka { background: linear-gradient(145deg, #fff4e8, #fff); }
+.osaka-area .daily-header-actions { flex-wrap: wrap; }
+.osaka-map-link { display: inline-flex; align-items: center; margin-top: 14px; text-decoration: none; }
+.osaka-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.osaka-rules li { background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; line-height: 1.55; color: var(--muted); }
+.osaka-rules strong { margin-right: 10px; color: var(--ink); }
 .daily-area { max-width: 1180px; margin: 0 auto; padding: 28px; }
 .daily-header, .daily-section-head, .daily-item-head, .daily-actions, .daily-dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .daily-header { padding: 10px 0 26px; }
