@@ -43,12 +43,13 @@
   function statusLabel(value) { return (languages[lang] || languages.ko)[value] || value; }
   function setMode(mode) { location.hash = mode; }
   function renderMode() {
-    const mode = location.hash === "#daily" ? "daily" : location.hash === "#travel" ? "travel" : location.hash === "#osaka" ? "osaka" : "home";
+    const mode = location.hash === "#daily" ? "daily" : location.hash === "#travel" ? "travel" : location.hash === "#osaka" ? "osaka" : location.hash === "#osaka11" ? "osaka11" : "home";
     document.body.dataset.area = mode;
     $("#areaHome").hidden = mode !== "home";
     document.querySelectorAll(".travel-only").forEach((el) => { el.hidden = mode !== "travel"; });
     $("#dailyArea").hidden = mode !== "daily";
     $("#osakaArea").hidden = mode !== "osaka";
+    $("#osaka11Area").hidden = mode !== "osaka11";
     if (mode === "daily") render();
   }
   function render() {

@@ -4,16 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>아로하 여행 MV 촬영 콜시트</title>
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body>
     <section class="area-home" id="areaHome">
       <p class="eyebrow">ALOHA LIFE</p>
       <h1>어디로 갈까요?</h1>
-      <p>여행 계획과 일상 준비를 분리해서 관리합니다.</p>
-      <div class="area-cards">
-        <button class="area-card travel" id="chooseTravel" type="button"><strong>여행</strong><span>후쿠오카 일정 · 촬영 · 기념품</span></button>
-        <button class="area-card osaka" id="chooseOsaka" type="button"><strong>오사카</strong><span>버스 · 우메다 하비스 · 교통카드</span></button>
+      <p>여행은 책자처럼 접어 보관하고, 일상은 따로 관리합니다.</p>
+      <div class="area-cards bookshelf">
+        <article class="booklet open" id="bookletOsaka11">
+          <button class="booklet-spine" type="button" aria-expanded="true" aria-controls="bookletOsaka11Body">
+            <span class="booklet-spine-strip" aria-hidden="true"></span>
+            <span class="booklet-spine-text"><strong>11월 오사카</strong><small>11월 일본 여행 · 우메다 일정</small></span>
+            <span class="booklet-badge">이번 여행</span>
+          </button>
+          <div class="booklet-body" id="bookletOsaka11Body">
+            <p>11월 오사카 여행 일정 · 식사 · 쇼핑 메모입니다.</p>
+            <button class="text-button primary" id="chooseOsaka11" type="button">일정 열기</button>
+          </div>
+        </article>
+        <article class="booklet" id="bookletFukuoka">
+          <button class="booklet-spine" type="button" aria-expanded="false" aria-controls="bookletFukuokaBody">
+            <span class="booklet-spine-strip" aria-hidden="true"></span>
+            <span class="booklet-spine-text"><strong>후쿠오카 · MV 촬영</strong><small>8월 여행 · 촬영 · 기념품</small></span>
+            <span class="booklet-badge stored">보관 중</span>
+          </button>
+          <div class="booklet-body" id="bookletFukuokaBody">
+            <p>후쿠오카 일정 · 촬영 콜시트 · 기념품 동선입니다.</p>
+            <button class="text-button primary" id="chooseTravel" type="button">여행 열기</button>
+          </div>
+        </article>
+      </div>
+      <div class="area-cards utility-cards">
+        <button class="area-card osaka" id="chooseOsaka" type="button"><strong>오사카 노트</strong><span>버스 · 우메다 하비스 · 교통카드</span></button>
         <button class="area-card daily" id="chooseDaily" type="button"><strong>일상</strong><span>혼인 · TOPIK · F-6 준비</span></button>
       </div>
     </section>
@@ -199,6 +222,7 @@
           </div>
           <button class="text-button" id="osakaHome" type="button">홈</button>
           <button class="text-button" id="osakaTravel" type="button">여행</button>
+          <button class="text-button" id="osakaPlanLink" type="button"></button>
         </div>
       </header>
 
@@ -230,6 +254,94 @@
       <section class="daily-guide">
         <h2 id="osakaRulesTitle"></h2>
         <ul class="osaka-rules" id="osakaRules"></ul>
+      </section>
+    </section>
+
+    <section class="daily-area osaka-area osaka11-area" id="osaka11Area" hidden>
+      <header class="daily-header">
+        <div><p class="eyebrow">OSAKA · NOVEMBER</p><h1 id="osaka11Title"></h1><p id="osaka11Lead"></p></div>
+        <div class="daily-header-actions">
+          <div class="language-switcher" aria-label="언어 선택">
+            <button class="lang-button" data-osaka11-lang="ko" type="button">KO</button>
+            <button class="lang-button" data-osaka11-lang="en" type="button">EN</button>
+            <button class="lang-button" data-osaka11-lang="vi" type="button">VI</button>
+          </div>
+          <button class="text-button" id="osaka11Home" type="button"></button>
+          <button class="text-button" id="osaka11Transit" type="button"></button>
+        </div>
+      </header>
+
+      <section class="daily-guide">
+        <h2 id="umedaTitle"></h2>
+        <div class="daily-guide-grid">
+          <article><strong id="umedaCardTitle"></strong><p id="umedaCardBody"></p></article>
+        </div>
+        <a class="text-button primary osaka-map-link" id="umedaGuideLink" href="https://www.tsunagujapan.com/ko/underground-shopping-mall-in-osaka-umeda/" target="_blank" rel="noopener"></a>
+      </section>
+
+      <section class="daily-guide">
+        <h2 id="planListTitle"></h2>
+        <div class="plan-list">
+          <article class="plan-card">
+            <span class="plan-step">1</span>
+            <div class="plan-body">
+              <strong id="p1Title"></strong>
+              <p id="p1Body"></p>
+              <a class="text-button primary plan-map" id="p1Map" href="https://maps.app.goo.gl/y6b9i1AowbfLMs2KA?g_st=ac" target="_blank" rel="noopener"></a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-step">2</span>
+            <div class="plan-body">
+              <strong id="p2Title"></strong>
+              <p id="p2Body"></p>
+              <a class="text-button primary plan-map" id="p2Map" href="https://maps.app.goo.gl/EhYvio9rhne9Db7d8" target="_blank" rel="noopener"></a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-step">3</span>
+            <div class="plan-body">
+              <strong id="p3Title"></strong>
+              <p id="p3Body"></p>
+              <a class="text-button primary plan-map" id="p3Map" href="https://maps.app.goo.gl/ujHhncGe96KmaWqE8" target="_blank" rel="noopener"></a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-step">4</span>
+            <div class="plan-body">
+              <strong id="p4Title"></strong>
+              <p id="p4Body"></p>
+              <a class="text-button primary plan-map" id="p4Map" href="https://maps.app.goo.gl/6QSqag2kueHCjGAJ8?g_st=ac" target="_blank" rel="noopener"></a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-step">5</span>
+            <div class="plan-body">
+              <strong id="p5Title"></strong>
+              <p id="p5Body"></p>
+              <a class="text-button primary plan-map" id="p5Map" href="https://maps.app.goo.gl/t2proeeebobEL8mA6?g_st=ac" target="_blank" rel="noopener"></a>
+            </div>
+          </article>
+          <article class="plan-card">
+            <span class="plan-step">6</span>
+            <div class="plan-body">
+              <strong id="p6Title"></strong>
+              <ul class="plan-mini-list">
+                <li id="p6Item1"></li>
+                <li id="p6Item2"></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="daily-guide">
+        <h2 id="osaka11PhotosTitle"></h2>
+        <div class="plan-photos">
+          <div class="photo-slot"><i data-lucide="camera"></i><p class="photo-slot-text"></p></div>
+          <div class="photo-slot"><i data-lucide="camera"></i><p class="photo-slot-text"></p></div>
+          <div class="photo-slot"><i data-lucide="camera"></i><p class="photo-slot-text"></p></div>
+        </div>
       </section>
     </section>
 
@@ -311,8 +423,9 @@
     <script src="daily-core.js?v=2"></script>
     <script src="app.js?v=4"></script>
     <script src="daily-seeds.js?v=1"></script>
-    <script src="daily.js?v=2"></script>
+    <script src="daily.js?v=3"></script>
     <script src="osaka.js?v=1"></script>
+    <script src="osaka11.js?v=1"></script>
     <script src="debug-pc.js?v=1"></script>
   </body>
 </html>
