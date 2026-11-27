@@ -1756,9 +1756,11 @@ i[data-lucide]::before { content: "•"; font-style: normal; }
 .plan-map { justify-self: start; text-decoration: none; }
 .plan-mini-list { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.7; }
 .plan-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.photo-slot { display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 150px; padding: 14px; border: 1.5px dashed var(--line); border-radius: 16px; background: var(--soft); color: var(--muted); text-align: center; }
-.photo-slot i[data-lucide] { font-size: 1.4rem; }
-.photo-slot img { max-width: 100%; border-radius: 12px; }
+.photo-figure { display: flex; flex-direction: column; gap: 6px; margin: 0; min-width: 0; }
+.photo-figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); display: block; }
+.photo-figure figcaption { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+.osaka-booking-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.photo-zoom { display: block; min-width: 0; }
 @media (max-width: 720px) {
   .plan-photos { grid-template-columns: 1fr; }
 }

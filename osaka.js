@@ -12,6 +12,8 @@
       busBackTitle: "올 때 · 하차",
       busBackBody: "돌아오는 버스 정류장은 아래 지도 링크로 확인합니다.",
       mapButton: "올 때 버스 지도 열기",
+      busOutBooking: "갈 때 버스 예약 · KATE",
+      busBackBooking: "올 때 버스 예약 · 리무진 티켓",
       havisTitle: "하비스(HAVIS) 오사카",
       marketTitle: "슈퍼마켓",
       marketBody: "하비스 안에 슈퍼마켓이 있고, 요도바시 우메다 지하와 연결되어 있습니다.",
@@ -36,6 +38,8 @@
       busBackTitle: "Return · drop-off",
       busBackBody: "Check the return bus stop with the map link below.",
       mapButton: "Open return-bus map",
+      busOutBooking: "Outbound bus booking · KATE",
+      busBackBooking: "Return bus booking · limousine ticket",
       havisTitle: "HAVIS Osaka",
       marketTitle: "Supermarket",
       marketBody: "A supermarket inside HAVIS, connected to Yodobashi Umeda underground.",
@@ -60,6 +64,8 @@
       busBackTitle: "Chiều về · xuống xe",
       busBackBody: "Kiểm tra bến xe buýt chiều về bằng liên kết bản đồ dưới đây.",
       mapButton: "Mở bản đồ xe buýt chiều về",
+      busOutBooking: "Đặt xe buýt chiều đi · KATE",
+      busBackBooking: "Đặt xe buýt chiều về · vé limousine",
       havisTitle: "HAVIS Osaka",
       marketTitle: "Siêu thị",
       marketBody: "Có siêu thị trong HAVIS, nối với tầng hầm Yodobashi Umeda.",
@@ -91,6 +97,8 @@
     $("#osakaBusBackTitle").textContent = d.busBackTitle;
     $("#osakaBusBackBody").textContent = d.busBackBody;
     $("#osakaMapLink").textContent = d.mapButton;
+    $("#osakaBusOutLink").textContent = d.busOutBooking;
+    $("#osakaBusBackLink").textContent = d.busBackBooking;
     $("#osakaHavisTitle").textContent = d.havisTitle;
     $("#osakaMarketTitle").textContent = d.marketTitle;
     $("#osakaMarketBody").textContent = d.marketBody;

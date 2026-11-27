@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>아로하 여행 MV 촬영 콜시트</title>
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body>
     <section class="area-home" id="areaHome">
@@ -233,6 +233,10 @@
           <article><strong id="osakaBusBackTitle"></strong><p id="osakaBusBackBody"></p></article>
         </div>
         <a class="text-button primary osaka-map-link" id="osakaMapLink" href="https://maps.app.goo.gl/nZFJL44aVTwzqHmB9?g_st=ac" target="_blank" rel="noopener"></a>
+        <div class="osaka-booking-links">
+          <a class="text-button" id="osakaBusOutLink" href="https://www.kate.co.jp/kr/" target="_blank" rel="noopener"></a>
+          <a class="text-button" id="osakaBusBackLink" href="https://cs.kansai-airportbus-ticket.jp/tabs/home/cart/KTB-001_001/1/trips" target="_blank" rel="noopener"></a>
+        </div>
       </section>
 
       <section class="daily-guide">
@@ -270,6 +274,16 @@
           <button class="text-button" id="osaka11Transit" type="button"></button>
         </div>
       </header>
+
+      <section class="daily-guide">
+        <h2 id="osaka11OverviewTitle"></h2>
+        <div class="daily-guide-grid">
+          <article><strong id="ovFlightTitle"></strong><p id="ovFlightBody"></p></article>
+          <article><strong id="ovHotelTitle"></strong><p id="ovHotel1"></p><p id="ovHotel2"></p><p id="ovHotel3"></p></article>
+          <article><strong id="ovBusTitle"></strong><p id="ovBusBody"></p></article>
+          <article><strong id="ovSushiTitle"></strong><p id="ovSushiBody"></p></article>
+        </div>
+      </section>
 
       <section class="daily-guide">
         <h2 id="umedaTitle"></h2>
@@ -338,9 +352,15 @@
       <section class="daily-guide">
         <h2 id="osaka11PhotosTitle"></h2>
         <div class="plan-photos">
-          <div class="photo-slot"><i data-lucide="camera"></i><p class="photo-slot-text"></p></div>
-          <div class="photo-slot"><i data-lucide="camera"></i><p class="photo-slot-text"></p></div>
-          <div class="photo-slot"><i data-lucide="camera"></i><p class="photo-slot-text"></p></div>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/flight-ticket.jpg" target="_blank" rel="noopener"><img src="photos/flight-ticket.jpg" alt="Jin Air LJ0329 ICN-KIX" loading="lazy" /><figcaption id="photoCap1"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/flight-change.jpg" target="_blank" rel="noopener"><img src="photos/flight-change.jpg" alt="Jin Air schedule change email" loading="lazy" /><figcaption id="photoCap2"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/hotel-newhankyu-confirm.jpg" target="_blank" rel="noopener"><img src="photos/hotel-newhankyu-confirm.jpg" alt="Hotel New Hankyu Osaka Annex booking" loading="lazy" /><figcaption id="photoCap3"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/hotel-newhankyu-page.jpg" target="_blank" rel="noopener"><img src="photos/hotel-newhankyu-page.jpg" alt="Hotel New Hankyu Osaka Annex detail" loading="lazy" /><figcaption id="photoCap4"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/hotel-conrad.jpg" target="_blank" rel="noopener"><img src="photos/hotel-conrad.jpg" alt="Conrad Osaka booking" loading="lazy" /><figcaption id="photoCap5"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/hotel-doubletree.jpg" target="_blank" rel="noopener"><img src="photos/hotel-doubletree.jpg" alt="DoubleTree by Hilton Osaka Castle booking" loading="lazy" /><figcaption id="photoCap6"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/sushi-reservation.jpg" target="_blank" rel="noopener"><img src="photos/sushi-reservation.jpg" alt="Sushi reservation email" loading="lazy" /><figcaption id="photoCap7"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/bus-return-ticket.jpg" target="_blank" rel="noopener"><img src="photos/bus-return-ticket.jpg" alt="Kansai airport bus e-ticket" loading="lazy" /><figcaption id="photoCap8"></figcaption></figure>
+          <figure class="photo-figure"><a class="photo-zoom" href="photos/bus-return-stop.jpg" target="_blank" rel="noopener"><img src="photos/bus-return-stop.jpg" alt="Return bus stop map" loading="lazy" /><figcaption id="photoCap9"></figcaption></figure>
         </div>
       </section>
     </section>
@@ -424,8 +444,8 @@
     <script src="app.js?v=4"></script>
     <script src="daily-seeds.js?v=1"></script>
     <script src="daily.js?v=3"></script>
-    <script src="osaka.js?v=1"></script>
-    <script src="osaka11.js?v=1"></script>
+    <script src="osaka.js?v=2"></script>
+    <script src="osaka11.js?v=2"></script>
     <script src="debug-pc.js?v=1"></script>
   </body>
 </html>
