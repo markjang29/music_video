@@ -1764,3 +1764,19 @@ i[data-lucide]::before { content: "•"; font-style: normal; }
 @media (max-width: 720px) {
   .plan-photos { grid-template-columns: 1fr; }
 }
+
+/* 오사카 일정 사이트 셸: 왼쪽 사이드바(이전 이력) + 본문 */
+.osaka11-area { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.osaka11-area[hidden] { display: none; }
+.trip-main { min-width: 0; display: grid; gap: 16px; }
+.trip-sidebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.trip-side-label { flex-basis: 100%; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 0; }
+.trip-side-item { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 14px; font-size: 0.85rem; color: var(--ink); cursor: pointer; }
+.trip-side-item.active { border-color: var(--accent); background: #eaf4f6; font-weight: 600; }
+@media (min-width: 721px) {
+  .osaka11-area { grid-template-columns: 216px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .trip-sidebar { position: sticky; top: 18px; flex-direction: column; align-items: stretch; gap: 6px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 16px 14px; box-shadow: var(--shadow); }
+  .trip-side-label { flex-basis: auto; margin: 8px 0 2px; }
+  .trip-side-label:first-child { margin-top: 0; }
+  .trip-side-item { border-radius: 12px; text-align: left; }
+}

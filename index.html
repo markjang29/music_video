@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>아로하 여행 MV 촬영 콜시트</title>
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
   </head>
   <body>
     <section class="area-home" id="areaHome">
@@ -262,6 +262,16 @@
     </section>
 
     <section class="daily-area osaka-area osaka11-area" id="osaka11Area" hidden>
+      <aside class="trip-sidebar" aria-label="여행 이력">
+        <p class="trip-side-label" id="tsNowLabel"></p>
+        <button class="trip-side-item active" id="tsOsaka" type="button"><span id="tsOsakaName"></span></button>
+        <p class="trip-side-label" id="tsPastLabel"></p>
+        <button class="trip-side-item" id="tsFukuoka" type="button"><span id="tsFukuokaName"></span></button>
+        <p class="trip-side-label" id="tsQuickLabel"></p>
+        <button class="trip-side-item" id="tsTransit" type="button"><span id="tsTransitName"></span></button>
+        <button class="trip-side-item" id="tsDaily" type="button"><span id="tsDailyName"></span></button>
+      </aside>
+      <div class="trip-main">
       <header class="daily-header">
         <div><p class="eyebrow">OSAKA · NOVEMBER</p><h1 id="osaka11Title"></h1><p id="osaka11Lead"></p></div>
         <div class="daily-header-actions">
@@ -363,6 +373,7 @@
           <figure class="photo-figure"><a class="photo-zoom" href="photos/bus-return-stop.jpg" target="_blank" rel="noopener"><img src="photos/bus-return-stop.jpg" alt="Return bus stop map" loading="lazy" /><figcaption id="photoCap9"></figcaption></figure>
         </div>
       </section>
+      </div>
     </section>
 
     <dialog class="daily-dialog" id="dailyDialog"><form method="dialog" id="dailyForm"><div id="dailyFormFields"></div><div class="daily-dialog-actions"><button class="text-button" id="dailyCancel" type="button">Cancel</button><button class="text-button primary" type="submit">Save</button></div></form></dialog>
@@ -443,9 +454,9 @@
     <script src="daily-core.js?v=2"></script>
     <script src="app.js?v=4"></script>
     <script src="daily-seeds.js?v=1"></script>
-    <script src="daily.js?v=3"></script>
+    <script src="daily.js?v=4"></script>
     <script src="osaka.js?v=2"></script>
-    <script src="osaka11.js?v=3"></script>
+    <script src="osaka11.js?v=4"></script>
     <script src="debug-pc.js?v=1"></script>
   </body>
 </html>

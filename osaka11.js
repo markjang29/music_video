@@ -7,9 +7,16 @@
     ko: {
       title: "11월 오사카 일정",
       lead: "11월 일본 여행 · 우메다 중심 일정 메모. 각 장소의 지도 링크로 바로 확인할 수 있어요.",
-      homeButton: "홈",
+      homeButton: "책장",
       transitButton: "교통 노트",
       navFromTransit: "11월 일정",
+      nowLabel: "현재 여행",
+      pastLabel: "이전 이력",
+      quickLabel: "바로가기",
+      sideOsaka: "📍 11월 오사카 · 11/28–12/1",
+      sideFukuoka: "후쿠오카 · MV 촬영",
+      sideTransit: "🚌 교통 노트",
+      sideDaily: "💍 일상 · 혼인 준비",
       overviewTitle: "예약 · 티켓",
       ovFlightTitle: "✈️ 항공 · 진에어",
       ovFlightBody: "11/28(토) LJ0329 인천(ICN) → 간사이(KIX) · 2명 · 발권 완료. 스케줄 변경 안내: 이륙 13:45 · 착륙 15:35.",
@@ -52,9 +59,16 @@
     en: {
       title: "Osaka · November itinerary",
       lead: "November Japan trip notes centered on Umeda. Each place opens straight from its map link.",
-      homeButton: "Home",
+      homeButton: "Bookshelf",
       transitButton: "Transit notes",
       navFromTransit: "Nov itinerary",
+      nowLabel: "Current trip",
+      pastLabel: "Past trips",
+      quickLabel: "Shortcuts",
+      sideOsaka: "📍 Osaka Nov · 11/28–12/1",
+      sideFukuoka: "Fukuoka · MV shoot",
+      sideTransit: "🚌 Transit notes",
+      sideDaily: "💍 Daily · marriage prep",
       overviewTitle: "Bookings · tickets",
       ovFlightTitle: "✈️ Flight · Jin Air",
       ovFlightBody: "11/28 (Sat) LJ0329 ICN → KIX · 2 guests · ticketed. Schedule change: depart 13:45 · arrive 15:35.",
@@ -97,9 +111,16 @@
     vi: {
       title: "Lịch Osaka · tháng 11",
       lead: "Ghi chú chuyến Nhật tháng 11 quanh Umeda. Mỗi địa điểm mở ngay từ liên kết bản đồ.",
-      homeButton: "Trang chủ",
+      homeButton: "Kệ sách",
       transitButton: "Ghi chú đi lại",
       navFromTransit: "Lịch tháng 11",
+      nowLabel: "Chuyến hiện tại",
+      pastLabel: "Chuyến trước",
+      quickLabel: "Lối tắt",
+      sideOsaka: "📍 Osaka T11 · 28/11–1/12",
+      sideFukuoka: "Fukuoka · quay MV",
+      sideTransit: "🚌 Ghi chú đi lại",
+      sideDaily: "💍 Đời sống · chuẩn bị kết hôn",
       overviewTitle: "Đặt chỗ · vé",
       ovFlightTitle: "✈️ Chuyến bay · Jin Air",
       ovFlightBody: "28/11 (T7) LJ0329 ICN → KIX · 2 khách · đã xuất vé. Thay đổi lịch: cất cánh 13:45 · hạ cánh 15:35.",
@@ -152,6 +173,13 @@
     $("#osaka11Home").textContent = d.homeButton;
     $("#osaka11Transit").textContent = d.transitButton;
     $("#osakaPlanLink").textContent = d.navFromTransit;
+    $("#tsNowLabel").textContent = d.nowLabel;
+    $("#tsPastLabel").textContent = d.pastLabel;
+    $("#tsQuickLabel").textContent = d.quickLabel;
+    $("#tsOsakaName").textContent = d.sideOsaka;
+    $("#tsFukuokaName").textContent = d.sideFukuoka;
+    $("#tsTransitName").textContent = d.sideTransit;
+    $("#tsDailyName").textContent = d.sideDaily;
     $("#osaka11OverviewTitle").textContent = d.overviewTitle;
     $("#ovFlightTitle").textContent = d.ovFlightTitle;
     $("#ovFlightBody").textContent = d.ovFlightBody;
@@ -187,7 +215,11 @@
   }
 
   $("#chooseOsaka11").addEventListener("click", () => { location.hash = "osaka11"; });
-  $("#osaka11Home").addEventListener("click", () => { location.hash = ""; });
+  $("#osaka11Home").addEventListener("click", () => { location.hash = "shelf"; });
+  $("#tsOsaka").addEventListener("click", () => { location.hash = "osaka11"; });
+  $("#tsFukuoka").addEventListener("click", () => { location.hash = "travel"; });
+  $("#tsTransit").addEventListener("click", () => { location.hash = "osaka"; });
+  $("#tsDaily").addEventListener("click", () => { location.hash = "daily"; });
   $("#osaka11Transit").addEventListener("click", () => { location.hash = "osaka"; });
   $("#osakaPlanLink").addEventListener("click", () => { location.hash = "osaka11"; });
   document.querySelectorAll("[data-osaka11-lang]").forEach((button) => button.addEventListener("click", () => {

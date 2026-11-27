@@ -43,7 +43,8 @@
   function statusLabel(value) { return (languages[lang] || languages.ko)[value] || value; }
   function setMode(mode) { location.hash = mode; }
   function renderMode() {
-    const mode = location.hash === "#daily" ? "daily" : location.hash === "#travel" ? "travel" : location.hash === "#osaka" ? "osaka" : location.hash === "#osaka11" ? "osaka11" : "home";
+    // 사이트 기본 진입은 현재 여행(#osaka11). 홈 책장은 #shelf에서.
+    const mode = location.hash === "#daily" ? "daily" : location.hash === "#travel" ? "travel" : location.hash === "#osaka" ? "osaka" : location.hash === "#shelf" ? "home" : "osaka11";
     document.body.dataset.area = mode;
     $("#areaHome").hidden = mode !== "home";
     document.querySelectorAll(".travel-only").forEach((el) => { el.hidden = mode !== "travel"; });
