@@ -1780,3 +1780,34 @@ i[data-lucide]::before { content: "•"; font-style: normal; }
   .trip-side-label:first-child { margin-top: 0; }
   .trip-side-item { border-radius: 12px; text-align: left; }
 }
+
+/* 날짜별 오사카 일정: day 히어로 + 타임라인 + 도움말 카드 (후쿠오카 양식 참고) */
+.osaka-hero { border: 1px solid var(--line); border-radius: 18px; padding: clamp(16px, 3vw, 28px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; background: linear-gradient(115deg, #ffffff 0 55%, #eaf4f6 100%); box-shadow: var(--shadow); }
+.osaka-hero h2 { margin: 4px 0 6px; }
+.osaka-hero-note { margin: 0; color: var(--muted); }
+.osaka-hero .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.osaka-hero .badge { border: 1px solid var(--accent); color: var(--accent-dark); border-radius: 999px; padding: 3px 10px; font-size: 0.74rem; font-weight: 700; background: #fff; }
+.flow-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flow-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 12px 14px; align-items: start; }
+.flow-time { font-weight: 800; color: var(--accent-dark); font-size: 0.85rem; padding-top: 2px; }
+.flow-body strong { display: block; }
+.flow-body p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.flow-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.help-card { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 14px 16px; box-shadow: var(--shadow); }
+.help-card summary { cursor: pointer; font-weight: 700; }
+.help-tips { margin: 12px 0 4px; padding-left: 18px; display: grid; gap: 8px; color: var(--ink); line-height: 1.55; }
+.help-card .text-button { margin-top: 10px; }
+.trip-day-list { display: grid; gap: 6px; width: 100%; }
+.trip-day-button { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; gap: 2px 8px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 9px 10px; text-align: left; cursor: pointer; }
+.trip-day-button .day-date { grid-row: span 2; font-weight: 800; color: var(--accent-dark); }
+.trip-day-button .day-name { font-weight: 600; font-size: 0.88rem; }
+.trip-day-button .day-badge { font-size: 0.68rem; font-weight: 700; color: #fff; background: var(--rose); border-radius: 999px; padding: 1px 8px; justify-self: start; }
+.trip-day-button .day-badge:empty { display: none; }
+.trip-day-button.active { border-color: var(--accent); background: #eaf4f6; }
+@media (max-width: 720px) {
+  .trip-sidebar .trip-day-list { grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); grid-template-columns: none; grid-template-rows: none; overflow-x: auto; }
+  .trip-day-button { grid-template-columns: minmax(0, 1fr); }
+  .trip-day-button .day-date { grid-row: auto; }
+  .flow-item { grid-template-columns: 1fr; gap: 4px; }
+  .osaka-hero { grid-template-columns: 1fr; }
+}

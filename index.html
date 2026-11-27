@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>아로하 여행 MV 촬영 콜시트</title>
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <section class="area-home" id="areaHome">
@@ -264,7 +264,12 @@
     <section class="daily-area osaka-area osaka11-area" id="osaka11Area" hidden>
       <aside class="trip-sidebar" aria-label="여행 이력">
         <p class="trip-side-label" id="tsNowLabel"></p>
-        <button class="trip-side-item active" id="tsOsaka" type="button"><span id="tsOsakaName"></span></button>
+        <nav class="trip-day-list">
+          <button class="trip-day-button active" data-osaka11-day="d1" type="button"><span class="day-date" id="tsd1Date"></span><span class="day-name" id="tsd1Name"></span><span class="day-badge" id="tsd1Badge"></span></button>
+          <button class="trip-day-button" data-osaka11-day="d2" type="button"><span class="day-date" id="tsd2Date"></span><span class="day-name" id="tsd2Name"></span><span class="day-badge" id="tsd2Badge"></span></button>
+          <button class="trip-day-button" data-osaka11-day="d3" type="button"><span class="day-date" id="tsd3Date"></span><span class="day-name" id="tsd3Name"></span><span class="day-badge" id="tsd3Badge"></span></button>
+          <button class="trip-day-button" data-osaka11-day="d4" type="button"><span class="day-date" id="tsd4Date"></span><span class="day-name" id="tsd4Name"></span><span class="day-badge" id="tsd4Badge"></span></button>
+        </nav>
         <p class="trip-side-label" id="tsPastLabel"></p>
         <button class="trip-side-item" id="tsFukuoka" type="button"><span id="tsFukuokaName"></span></button>
         <p class="trip-side-label" id="tsQuickLabel"></p>
@@ -285,82 +290,173 @@
         </div>
       </header>
 
-      <section class="daily-guide">
-        <h2 id="osaka11OverviewTitle"></h2>
-        <div class="daily-guide-grid">
-          <article><strong id="ovFlightTitle"></strong><p id="ovFlightBody"></p></article>
-          <article><strong id="ovHotelTitle"></strong><p id="ovHotel1"></p><p id="ovHotel2"></p><p id="ovHotel3"></p></article>
-          <article><strong id="ovBusTitle"></strong><p id="ovBusBody"></p></article>
-          <article><strong id="ovSushiTitle"></strong><p id="ovSushiBody"></p></article>
+      <div class="osaka-hero">
+        <div>
+          <p class="eyebrow" id="ohEyebrow"></p>
+          <h2 id="ohTitle"></h2>
+          <p class="osaka-hero-note" id="ohNote"></p>
         </div>
-      </section>
+        <div class="hero-badges" id="ohBadges"></div>
+      </div>
 
-      <section class="daily-guide">
-        <h2 id="umedaTitle"></h2>
-        <div class="daily-guide-grid">
-          <article><strong id="umedaCardTitle"></strong><p id="umedaCardBody"></p></article>
-        </div>
-        <a class="text-button primary osaka-map-link" id="umedaGuideLink" href="https://www.tsunagujapan.com/ko/underground-shopping-mall-in-osaka-umeda/" target="_blank" rel="noopener"></a>
-      </section>
+      <section class="day-panel" data-osaka11-panel="d1">
+        <ol class="flow-list">
+          <li class="flow-item">
+            <span class="flow-time" data-f="d1i0time"></span>
+            <div class="flow-body">
+              <strong data-f="d1i0title"></strong>
+              <p data-f="d1i0body"></p>
 
-      <section class="daily-guide">
-        <h2 id="planListTitle"></h2>
-        <div class="plan-list">
-          <article class="plan-card">
-            <span class="plan-step">1</span>
-            <div class="plan-body">
-              <strong id="p1Title"></strong>
-              <p id="p1Body"></p>
-              <a class="text-button primary plan-map" id="p1Map" href="https://maps.app.goo.gl/y6b9i1AowbfLMs2KA?g_st=ac" target="_blank" rel="noopener"></a>
             </div>
-          </article>
-          <article class="plan-card">
-            <span class="plan-step">2</span>
-            <div class="plan-body">
-              <strong id="p2Title"></strong>
-              <p id="p2Body"></p>
-              <a class="text-button primary plan-map" id="p2Map" href="https://maps.app.goo.gl/EhYvio9rhne9Db7d8" target="_blank" rel="noopener"></a>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d1i1time"></span>
+            <div class="flow-body">
+              <strong data-f="d1i1title"></strong>
+              <p data-f="d1i1body"></p>
+              <div class="flow-actions"><a class="text-button primary" data-f="d1i1cta" href="https://www.kate.co.jp/kr/" target="_blank" rel="noopener"></a></div>
             </div>
-          </article>
-          <article class="plan-card">
-            <span class="plan-step">3</span>
-            <div class="plan-body">
-              <strong id="p3Title"></strong>
-              <p id="p3Body"></p>
-              <a class="text-button primary plan-map" id="p3Map" href="https://maps.app.goo.gl/ujHhncGe96KmaWqE8" target="_blank" rel="noopener"></a>
-            </div>
-          </article>
-          <article class="plan-card">
-            <span class="plan-step">4</span>
-            <div class="plan-body">
-              <strong id="p4Title"></strong>
-              <p id="p4Body"></p>
-              <a class="text-button primary plan-map" id="p4Map" href="https://maps.app.goo.gl/6QSqag2kueHCjGAJ8?g_st=ac" target="_blank" rel="noopener"></a>
-            </div>
-          </article>
-          <article class="plan-card">
-            <span class="plan-step">5</span>
-            <div class="plan-body">
-              <strong id="p5Title"></strong>
-              <p id="p5Body"></p>
-              <a class="text-button primary plan-map" id="p5Map" href="https://maps.app.goo.gl/t2proeeebobEL8mA6?g_st=ac" target="_blank" rel="noopener"></a>
-            </div>
-          </article>
-          <article class="plan-card">
-            <span class="plan-step">6</span>
-            <div class="plan-body">
-              <strong id="p6Title"></strong>
-              <ul class="plan-mini-list">
-                <li id="p6Item1"></li>
-                <li id="p6Item2"></li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d1i2time"></span>
+            <div class="flow-body">
+              <strong data-f="d1i2title"></strong>
+              <p data-f="d1i2body"></p>
 
-      <section class="daily-guide">
-        <h2 id="osaka11PhotosTitle"></h2>
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d1i3time"></span>
+            <div class="flow-body">
+              <strong data-f="d1i3title"></strong>
+              <p data-f="d1i3body"></p>
+
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d1i4time"></span>
+            <div class="flow-body">
+              <strong data-f="d1i4title"></strong>
+              <p data-f="d1i4body"></p>
+              <div class="flow-actions"><a class="text-button primary" data-f="d1i4cta" href="https://maps.app.goo.gl/6QSqag2kueHCjGAJ8?g_st=ac" target="_blank" rel="noopener"></a></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="day-panel" data-osaka11-panel="d2" hidden>
+        <ol class="flow-list">
+          <li class="flow-item">
+            <span class="flow-time" data-f="d2i0time"></span>
+            <div class="flow-body">
+              <strong data-f="d2i0title"></strong>
+              <p data-f="d2i0body"></p>
+              <div class="flow-actions"><a class="text-button primary" data-f="d2i0cta" href="https://maps.app.goo.gl/y6b9i1AowbfLMs2KA?g_st=ac" target="_blank" rel="noopener"></a></div>
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d2i1time"></span>
+            <div class="flow-body">
+              <strong data-f="d2i1title"></strong>
+              <p data-f="d2i1body"></p>
+              <div class="flow-actions"><a class="text-button primary" data-f="d2i1cta" href="https://maps.app.goo.gl/EhYvio9rhne9Db7d8" target="_blank" rel="noopener"></a></div>
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d2i2time"></span>
+            <div class="flow-body">
+              <strong data-f="d2i2title"></strong>
+              <p data-f="d2i2body"></p>
+              <div class="flow-actions"><a class="text-button primary" data-f="d2i2cta" href="https://maps.app.goo.gl/ujHhncGe96KmaWqE8" target="_blank" rel="noopener"></a></div>
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d2i3time"></span>
+            <div class="flow-body">
+              <strong data-f="d2i3title"></strong>
+              <p data-f="d2i3body"></p>
+              <div class="flow-actions"><a class="text-button primary" data-f="d2i3cta" href="https://maps.app.goo.gl/t2proeeebobEL8mA6?g_st=ac" target="_blank" rel="noopener"></a></div>
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d2i4time"></span>
+            <div class="flow-body">
+              <strong data-f="d2i4title"></strong>
+              <p data-f="d2i4body"></p>
+
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d2i5time"></span>
+            <div class="flow-body">
+              <strong data-f="d2i5title"></strong>
+              <p data-f="d2i5body"></p>
+
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="day-panel" data-osaka11-panel="d3" hidden>
+        <ol class="flow-list">
+          <li class="flow-item">
+            <span class="flow-time" data-f="d3i0time"></span>
+            <div class="flow-body">
+              <strong data-f="d3i0title"></strong>
+              <p data-f="d3i0body"></p>
+
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d3i1time"></span>
+            <div class="flow-body">
+              <strong data-f="d3i1title"></strong>
+              <p data-f="d3i1body"></p>
+
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="day-panel" data-osaka11-panel="d4" hidden>
+        <ol class="flow-list">
+          <li class="flow-item">
+            <span class="flow-time" data-f="d4i0time"></span>
+            <div class="flow-body">
+              <strong data-f="d4i0title"></strong>
+              <p data-f="d4i0body"></p>
+
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d4i1time"></span>
+            <div class="flow-body">
+              <strong data-f="d4i1title"></strong>
+              <p data-f="d4i1body"></p>
+              <div class="flow-actions"><a class="text-button primary" data-f="d4i1cta" href="https://maps.app.goo.gl/nZFJL44aVTwzqHmB9?g_st=ac" target="_blank" rel="noopener"></a></div>
+              <div class="flow-actions"><a class="text-button " data-f="d4i1cta2" href="https://cs.kansai-airportbus-ticket.jp/tabs/home/cart/KTB-001_001/1/trips" target="_blank" rel="noopener"></a></div>
+            </div>
+          </li>
+          <li class="flow-item">
+            <span class="flow-time" data-f="d4i2time"></span>
+            <div class="flow-body">
+              <strong data-f="d4i2title"></strong>
+              <p data-f="d4i2body"></p>
+
+            </div>
+          </li>
+        </ol>
+      </section>
+      <details class="help-card">
+        <summary id="osaka11HelpTitle"></summary>
+        <ul class="help-tips">
+          <li data-f="tip0"></li>
+          <li data-f="tip1"></li>
+          <li data-f="tip2"></li>
+          <li data-f="tip3"></li>
+        </ul>
+        <a class="text-button primary" id="osaka11HelpLink" href="https://www.tsunagujapan.com/ko/underground-shopping-mall-in-osaka-umeda/" target="_blank" rel="noopener"></a>
+      </details>
+
+      <details class="help-card" id="ticketsCard">
+        <summary id="osaka11TicketsTitle"></summary>
         <div class="plan-photos">
           <figure class="photo-figure"><a class="photo-zoom" href="photos/flight-ticket.jpg" target="_blank" rel="noopener"><img src="photos/flight-ticket.jpg" alt="Jin Air LJ0329 ICN-KIX" loading="lazy" /><figcaption id="photoCap1"></figcaption></figure>
           <figure class="photo-figure"><a class="photo-zoom" href="photos/flight-change.jpg" target="_blank" rel="noopener"><img src="photos/flight-change.jpg" alt="Jin Air schedule change email" loading="lazy" /><figcaption id="photoCap2"></figcaption></figure>
@@ -372,7 +468,7 @@
           <figure class="photo-figure"><a class="photo-zoom" href="photos/bus-return-ticket.jpg" target="_blank" rel="noopener"><img src="photos/bus-return-ticket.jpg" alt="Kansai airport bus e-ticket" loading="lazy" /><figcaption id="photoCap8"></figcaption></figure>
           <figure class="photo-figure"><a class="photo-zoom" href="photos/bus-return-stop.jpg" target="_blank" rel="noopener"><img src="photos/bus-return-stop.jpg" alt="Return bus stop map" loading="lazy" /><figcaption id="photoCap9"></figcaption></figure>
         </div>
-      </section>
+      </details>
       </div>
     </section>
 
@@ -456,7 +552,7 @@
     <script src="daily-seeds.js?v=1"></script>
     <script src="daily.js?v=4"></script>
     <script src="osaka.js?v=2"></script>
-    <script src="osaka11.js?v=4"></script>
+    <script src="osaka11.js?v=5"></script>
     <script src="debug-pc.js?v=1"></script>
   </body>
 </html>
